@@ -7,69 +7,73 @@
     <title>Accessible Navigation</title>
 </head>
 <body>
-    <header>
-        <div id="js-navigation-overlay" class="navigation-overlay active faded-in">
-            <div class="row">
-                <!-- Primary Nav -->
+	<div class="header-wrapper">
+		<header id="js-global-header" class="global-header" style="padding-top: .58em; padding-bottom: .58em; height: auto;">
+			<div class="logo-container">
+				<a href="/" class="logo">
+					<img src="https://www.goucher.edu/_resources/img/Goucher-College-Global-Changemakers-navbar.svg" width="340" height="50" alt="Goucher College Homepage">
+				</a>
+			</div>
+
+			<button id="primary-nav-toggle" aria-expanded="false">
+				<svg height="21" viewBox="0 0 24 24" width="24" aria-hidden="true" style="color: inherit;">
+					<path d="M3 13h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 7h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 19h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1z" fill="currentColor"></path>
+				</svg>
+				<span class="visually-hidden">Primary Navigation</span>
+			</button>
+		</header>
+
+		<div id="js-navigation-overlay" class="navigation-overlay active faded-in">
+			<div class="row">
+				<!-- Primary Nav -->
 				<div class="columns small-12 medium-6 medium-push-6">
 					<nav id="js-navigation-primary" class="navigation-primary" aria-labelledby="primary-nav-label">
 						<span id="primary-nav-label" hidden>Primary</span>
-						<button id="primary-nav-toggle" aria-expanded="false">
-							<svg height="21" viewBox="0 0 24 24" width="24" aria-hidden="true" style="color: inherit;">
-                    			<path d="M3 13h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 7h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 19h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1z" fill="currentColor"></path>
-                			</svg>
-							<span class="visually-hidden">Primary Navigation</span>
-						</button>
+						
 						<ul id="primary-nav" class="no-list-styling" role="list">
 							<li class="item">
-								<!-- <button class="child-nav-trigger" aria-controls="item-list" aria-expanded="false">
-                                    <span class="icon-plus2">+</span>
-                                    <span class="visually-hidden">Expand</span>
-                                </button> -->
-								<a href="/become/" class="parent">
+								<!-- button added via JS as a progressive enhancement -->
+								<!-- <button aria-controls="item-list" aria-expanded="false" aria-labelledby="become-a-student" class="child-nav-trigger">
+									 svg here
+								</button> -->
+								<a href="/become/" class="parent" id="become-a-student">
 									<span class="first-word">Become</span> A Student
-                                </a>
-                                <ul class="panel child-nav no-list-styling" id="item-list">
-                                    <li><a href="/become/apply/">Apply</a></li>
-                                    <li><a href="/become/visit/">Visit</a></li>
-                                    <li><a href="/become/paying-for-goucher/">Paying for Goucher</a></li>
-                                    <li><a href="/become/transfer-students/">Transfer Students</a></li>
-                                    <li><a href="/become/international-students/">International Students</a></li>
-                                    <li><a href="/become/admitted-students/">Admitted Students</a></li>
-                                    <li><a href="/become/new-students/">New Students</a></li>
-                                    <li><a href="/learn/graduate-programs/">Graduate Programs</a></li>
-                                </ul>
+								</a>
+								<ul class="panel child-nav no-list-styling" id="item-list">
+									<li><a href="/become/apply/">Apply</a></li>
+									<li><a href="/become/visit/">Visit</a></li>
+									<li><a href="/become/paying-for-goucher/">Paying for Goucher</a></li>
+									<li><a href="/become/transfer-students/">Transfer Students</a></li>
+									<li><a href="/become/international-students/">International Students</a></li>
+									<li><a href="/become/admitted-students/">Admitted Students</a></li>
+									<li><a href="/become/new-students/">New Students</a></li>
+									<li><a href="/learn/graduate-programs/">Graduate Programs</a></li>
+								</ul>
 							</li>
 
 							<li class="item">
-                                <!-- <button class="child-nav-trigger" aria-controls="item-list" aria-expanded="false">
-                                    <span class="icon-plus2">+</span>
-                                    <span class="visually-hidden">Expand</span>
-                                </button> -->
-								<a href="/learn/" class="parent">
-                                    <span class="first-word">Learn</span> Everywhere
-                                </a>
-                                <ul class="panel child-nav no-list-styling" id="item-list">
-                                    <li><a href="/learn/undergraduate-programs/">Undergraduate Programs</a></li>	
-                                    <li><a href="/learn/graduate-programs/">Graduate &amp; Professional Programs</a></li>
-                                    <li><a href="/learn/accelerated-degree-programs.html">Accelerated Degree Programs</a></li>
-                                    <li><a href="/learn/academic-partnerships/">Academic Partnerships</a></li>
-                                    <li><a href="/global-education/">Global Education</a></li>
-                                    <li><a href="/learn/study-abroad/">Study Abroad</a></li>
-                                    <li><a href="/learn/curriculum/">The Commons Curriculum</a></li>
-                                    <li><a href="/learn/community-based-learning/">Community-Based Learning</a></li>
-                                    <li><a href="/learn/academic-support-and-resources/">Academic Support &amp; Resources</a></li>
-                                </ul>
+								<!-- button added via JS as a progressive enhancement -->
+								<a href="/learn/" class="parent" id="learn-everywhere">
+									<span class="first-word">Learn</span> Everywhere
+								</a>
+								<ul class="panel child-nav no-list-styling" id="item-list">
+									<li><a href="/learn/undergraduate-programs/">Undergraduate Programs</a></li>	
+									<li><a href="/learn/graduate-programs/">Graduate &amp; Professional Programs</a></li>
+									<li><a href="/learn/accelerated-degree-programs.html">Accelerated Degree Programs</a></li>
+									<li><a href="/learn/academic-partnerships/">Academic Partnerships</a></li>
+									<li><a href="/global-education/">Global Education</a></li>
+									<li><a href="/learn/study-abroad/">Study Abroad</a></li>
+									<li><a href="/learn/curriculum/">The Commons Curriculum</a></li>
+									<li><a href="/learn/community-based-learning/">Community-Based Learning</a></li>
+									<li><a href="/learn/academic-support-and-resources/">Academic Support &amp; Resources</a></li>
+								</ul>
 							</li>
 
 							<li class="item">
-								<!-- <button class="child-nav-trigger" aria-controls="item-list" aria-expanded="false">
-                                    <span class="icon-plus2">+</span>
-                                    <span class="visually-hidden">Expand</span>
-                                </button> -->
-								<a href="/experience/" class="parent">
-                                    <span class="first-word">Experience</span> Goucher
-                                </a>
+								<!-- button added via JS as a progressive enhancement -->
+								<a href="/experience/" class="parent" id="experience-goucher">
+									<span class="first-word">Experience</span> Goucher
+								</a>
 								<ul class="panel child-nav no-list-styling" id="item-list">
 									<li><a href="/experience/where-you-live/">Where You Live</a></li>
 									<li><a href="/experience/where-you-eat/">Where You Eat</a></li>								
@@ -81,13 +85,10 @@
 							</li>
 
 							<li class="item">
-								<!-- <button class="child-nav-trigger" aria-controls="item-list" aria-expanded="false">
-                                    <span class="icon-plus2">+</span>
-                                    <span class="visually-hidden">Expand</span>
-                                </button> -->
-								<a href="/explore/" class="parent">
-                                    <span class="first-word">Explore</span> Goucher
-                                </a>
+								<!-- button added via JS as a progressive enhancement -->
+								<a href="/explore/" class="parent" id="explore-goucher">
+									<span class="first-word">Explore</span> Goucher
+								</a>
 								<ul class="panel child-nav no-list-styling" id="item-list">
 									<li><a href="/explore/who-we-are/">Who We Are</a></li>
 									<li><a href="/explore/virtual-tour/#virtualtour">Virtual Tour</a></li>
@@ -100,13 +101,10 @@
 							</li>
 
 							<li class="item">
-								<!-- <button class="child-nav-trigger" aria-controls="item-list" aria-expanded="false">
-                                    <span class="icon-plus2">+</span>
-                                    <span class="visually-hidden">Expand</span>
-                                </button> -->
-								<a href="/prepare/" class="parent">
-                                    <span class="first-word">Prepare</span> for Life
-                                </a>
+								<!-- button added via JS as a progressive enhancement -->
+								<a href="/prepare/" class="parent" id="prepare-for-life">
+									<span class="first-word">Prepare</span> for Life
+								</a>
 								<ul class="panel child-nav no-list-styling" id="item-list">
 									<li><a href="/prepare/career-explorer.html">Career Explorer</a></li>
 									<li><a href="/prepare/success-stories/">Success Stories</a></li>
@@ -130,27 +128,11 @@
 						</ul>
 					</nav>
 				</div>
-                <!-- end Primary Nav -->
-
-                <!-- Secondary Nav-->
-				<!-- <div class="columns small-12 medium-6 medium-pull-6">
-					<nav id="js-navigation-secondary" class="navigation-secondary" aria-labelledby="secondry-nav-label">
-						<span id="secondry-nav-label" hidden>Secondary</span>
-						<ul class="no-list-styling" role="list">
-							<li class="item-1"><a href="/become/">Prospective Students</a></li>
-							<li class="item-2"><a href="/current-students/">Current Students</a></li>
-							<li class="item-3"><a href="https://athletics.goucher.edu/landing/index">Athletes</a></li>
-							<li class="item-4"><a href="/learn/graduate-programs/">Graduate Students</a></li>
-							<li class="item-5"><a href="/parents/">Parents &amp; Families</a></li>
-							<li class="item-6"><a href="/faculty-and-staff/">Faculty &amp; Staff</a></li>
-							<li class="item-7"><a href="/alumni/">Alumnae/i</a></li>
-						</ul>
-					</nav>
-				</div> -->
-                <!-- End Secondary Nav -->
+				<!-- end Primary Nav -->
 			</div>
 		</div>
-    </header>
+	</div>
+ 
 
 
 
@@ -160,26 +142,27 @@
 		const navToggle = document.getElementById('primary-nav-toggle')
 		const primaryNavs = document.querySelectorAll('#primary-nav')
 		const listItems = document.querySelectorAll('.item')
-		const svgIcon = `<svg width="16" height="12" viewbox="-2 -2 14 12" aria-hidden="true">
-			<g fill="none" transform="rotate(-90 6 4)">
-				<path fill="currentColor" d="M1.41.59l4.59 4.58 4.59-4.58 1.41 1.41-6 6-6-6z"/>
-				<path d="M-6-8h24v24h-24z"/>
-				</g>
-				</svg>`
+		const svgPlus = `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+							<path d="M42.7143 25.3234H25.3234V42.7143C25.3234 43.5857 25.6162 44.3838 25 45C24.3838 45.6162 23.8714 46 23 46C22.1286 46 21.6162 45.6162 21 45C20.3838 44.3838 20.6767 43.5857 20.6767 42.7143V25.3234H3.28571C2.41429 25.3234 1.57856 25.6162 0.962364 25C0.346173 24.3838 0 23.8714 0 23C0 22.1286 0.346173 21.6162 0.962364 21C1.57856 20.3838 2.41429 20.6767 3.28571 20.6767H20.6767V3.28571C20.6767 2.41429 20.3838 1.57855 21 0.962363C21.6162 0.346172 22.1286 0 23 0C23.8714 0 24.3838 0.346172 25 0.962363C25.6162 1.57855 25.3234 2.41429 25.3234 3.28571V20.6767H42.7143C43.5857 20.6767 44.3838 20.3838 45 21C45.6162 21.6162 46 22.1286 46 23C46 23.8714 45.6162 24.3838 45 25C44.3838 25.6162 43.5857 25.3234 42.7143 25.3234Z" fill="white"/>
+						</svg>`
 	
 		
 		listItems.forEach((item) => {
 			const trigger = document.createElement('button')
 			const panel = item.querySelector('.panel')
+			const parentLink = item.querySelector('.parent')
+			const triggerName = parentLink.getAttribute('id')
 					
-			trigger.setAttribute("aria-controls", "item-list")
-			trigger.setAttribute("aria-expanded", "false")
-			trigger.innerHTML += "<span class='icon-plus2'>+</span><span class='visually-hidden'>Expand</span>"
+			trigger.setAttribute('aria-controls', 'item-list')
+			trigger.setAttribute('aria-expanded', 'false')
+			trigger.setAttribute('aria-labelledby', triggerName)
+			trigger.setAttribute('class', 'child-nav-trigger')
+			trigger.innerHTML += svgPlus
 			item.prepend(trigger)
 			panel.setAttribute('hidden', 'true')
 
 			trigger.addEventListener('click', function(){
-				if(this.getAttribute('aria-expanded') === "true") {
+				if(this.getAttribute('aria-expanded') === 'true') {
 					this.setAttribute('aria-expanded', 'false')
 					panel.setAttribute('hidden', 'true')
 				} else {

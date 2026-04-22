@@ -12,6 +12,14 @@ ul, ol {
     list-style: none;
 }
 
+a {
+    color: #ffffff;
+
+    &:focus-within {
+        outline-color: white;
+    }
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -25,10 +33,44 @@ ul, ol {
 }
 
 header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.header-wrapper {
     background-color: #336699;
     padding: 1rem ;
 }
 
-a {
-    color: #ffffff;
+.navigation-primary {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
 }
+
+
+.navigation-primary .child-nav-trigger {
+    cursor: pointer;
+    border: 2px solid #193E70;
+    background-color: #193E70;
+    border-radius: 100%;
+    width: 2.125rem;
+    height: 2.125rem;
+    transition: border .35s;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navigation-primary .child-nav-trigger:hover {
+    border-color:white;
+    transition: border .35s;
+}
+
+.navigation-primary .child-nav-trigger:focus-within {
+    outline-color:white;
+}
+
