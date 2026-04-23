@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+html {
+    interpolate-size: allow-keywords;
+}
+
 body {
     margin: 0;
 }
@@ -43,34 +47,69 @@ header {
 }
 
 .navigation-primary {
+    max-width: 100%;
     display: flex;
+    flex-wrap: wrap;
     flex-direction: row-reverse;
     align-items: center;
     justify-content: center;
-}
+
+    .child-nav-trigger {
+        cursor: pointer;
+        border: 2px solid #193E70;
+        background-color: #193E70;
+        border-radius: 100%;
+        transition: border .35s;
+        width: 2.5rem;
+        height: 2.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+            border-color:white;
+            transition: border 350ms;
+        }
+
+        &:focus-within {
+            outline-color:white;
+        }
+
+        &[aria-expanded="true"] svg {
+            rotate: 45deg;
+            transition: rotate 350ms ease-out;
+        }
+
+        &[aria-expanded="false"] svg {
+            transition: rotate 350ms ease-out;
+        }
+
+        
+    }
+
+    ul.panel.child-nav {
+        block-size: auto;
+        content-visibility: visible;
+    }
 
 
-.navigation-primary .child-nav-trigger {
-    cursor: pointer;
-    border: 2px solid #193E70;
-    background-color: #193E70;
-    border-radius: 100%;
-    width: 2.125rem;
-    height: 2.125rem;
-    transition: border .35s;
-    width: 2.5rem;
-    height: 2.5rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+     .child-nav-trigger[aria-expanded="false"] + ul.panel.child-nav {
+        block-size: 0;
+        content-visibility: hidden;
+        transition: block-size 350ms, content-visibility 350ms;
+        transition-behavior: allow-discrete;
+    }
+
+
+
+
+
+
+   
+
+
+
+
 }
 
-.navigation-primary .child-nav-trigger:hover {
-    border-color:white;
-    transition: border .35s;
-}
-
-.navigation-primary .child-nav-trigger:focus-within {
-    outline-color:white;
-}
 
