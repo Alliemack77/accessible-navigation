@@ -47,69 +47,105 @@ header {
 }
 
 .navigation-primary {
-    max-width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row-reverse;
+    display: grid;
+    grid-template-columns:
+        minmax(1rem, 1fr) 
+        minmax(0, 45rem) 
+        minmax(0, 45rem) 
+        minmax(1rem, 1fr);
+}
+
+#primary-nav-list {
+
+    &:first-of-type {
+        grid-column: 3/4;
+        grid-row: 1/2 ;
+    }
+
+    &:last-of-type {
+        grid-column: 2/3;
+        place-self: end;
+        align-self: center;
+        margin: 0;
+        padding: 0 40px 0 0 ;
+    }
+
+    li {
+        margin-top: 1rem;
+    }
+
+    li a {
+        text-decoration: none;
+    }
+
+    li.item {
+        overflow: hidden;
+    }
+
+    li.item,
+    li[class*="item-"] {
+        font-family: 'Oswald', sans-serif; 
+        font-size: 1.25rem;
+        font-weight: 400;
+        letter-spacing: 3px;
+        line-height: 25px;
+        text-transform: uppercase;
+    }
+
+    li[class*="item-"] {
+        font-size: 1.125rem;
+    }
+
+    li.item .first-word {
+        font-size: 2.188rem;
+    }
+
+}
+
+.child-nav-trigger {
+    cursor: pointer;
+    border: 2px solid #193E70;
+    background-color: #193E70;
+    border-radius: 100%;
+    transition: border .35s;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    .child-nav-trigger {
-        cursor: pointer;
-        border: 2px solid #193E70;
-        background-color: #193E70;
-        border-radius: 100%;
-        transition: border .35s;
-        width: 2.5rem;
-        height: 2.5rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-
-        &:hover {
-            border-color:white;
-            transition: border 350ms;
-        }
-
-        &:focus-within {
-            outline-color:white;
-        }
-
-        &[aria-expanded="true"] svg {
-            rotate: 45deg;
-            transition: rotate 350ms ease-out;
-        }
-
-        &[aria-expanded="false"] svg {
-            transition: rotate 350ms ease-out;
-        }
-
-        
+    &:hover {
+        border-color:white;
+        transition: border 350ms;
     }
 
-    ul.panel.child-nav {
+    &:focus-within {
+        outline-color:white;
+    }
+
+    
+    &[aria-expanded="true"] svg {
+        rotate: 45deg;
+        transition: rotate 350ms ease-out;
+    }
+
+    &[aria-expanded="false"] svg {
+        transition: rotate 350ms ease-out;
+    }
+
+    &[aria-expanded="true"] ~ ul.panel.child-nav {
         block-size: auto;
         content-visibility: visible;
+        transition: block-size 350ms, content-visibility 350ms;
+        transition-behavior: allow-discrete;
     }
 
-
-     .child-nav-trigger[aria-expanded="false"] + ul.panel.child-nav {
+    &[aria-expanded="false"] ~ ul.panel.child-nav {
         block-size: 0;
         content-visibility: hidden;
         transition: block-size 350ms, content-visibility 350ms;
         transition-behavior: allow-discrete;
     }
-
-
-
-
-
-
-   
-
-
-
-
 }
 
 
